@@ -794,7 +794,6 @@ details .answer::before {
 details .question {
   border: 1px solid #CCC;
   cursor: pointer;
-  position: relative;
 }
 
 details .answer {
@@ -1037,6 +1036,7 @@ SP
     width: 180px;
     padding: 8px;
   }
+
   .sec-title {
     line-height: 1;
   }
@@ -1157,6 +1157,7 @@ SP
   .mainvisual {
     margin-top: 0;
     height: 70vh;
+    min-height: 400px;
     padding-top: 70px;
   }
   .mainvisual-list {
