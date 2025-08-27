@@ -318,16 +318,17 @@ nav {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: #000;
+  background-color: #FF5757;
   top: 0;
   left: 0;
   width: 100%;
   height: 100vh;
   visibility: hidden;
+  overflow-y: auto;
 }
 
 nav.active {
-  opacity: 0.9;
+  opacity: 1;
   z-index: 20;
   visibility: visible;
 }
@@ -340,7 +341,7 @@ nav.active {
 }
 .nav-menu .nav-menu-item a {
   display: block;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 600;
   color: #FFF;
   transition: 0.3s ease-in;
@@ -369,7 +370,7 @@ nav.active {
   position: fixed;
   font-size: 2rem;
   color: #FFF;
-  top: 30px;
+  top: 20px;
   right: 30px;
   cursor: pointer;
 }
@@ -594,19 +595,19 @@ price
   border-left: 1px solid #CCC;
 }
 .fee-table table thead tr th:first-child {
-  border-top-left-radius :20px;
+  border-top-left-radius :10px;
 }
 
 .fee-table table thead tr th:last-child {
-  border-top-right-radius :20px;
+  border-top-right-radius :10px;
 }
 
 .fee-table table tbody tr:last-child th {
-  border-bottom-left-radius :20px;
+  border-bottom-left-radius :10px;
 }
 
 .fee-table table tbody tr:last-child td:last-child {
-  border-bottom-right-radius :20px;
+  border-bottom-right-radius :10px;
 }
 
 .fee-table table td {
@@ -972,6 +973,20 @@ input:not([type="date"]), textarea{
   padding: 10px 20px;
 }
 
+input[type="date"].error,
+select.error,
+input[type="checkbox"].error,
+input[type="text"].error,
+input[type="tel"].error {
+  border: 2px solid red;
+}
+
+.error-message {
+  color: red;
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-top: 5px;
+}
 .zip-btn {
   border: 1px solid #CCC;
   border-radius: 5px;
@@ -1294,8 +1309,8 @@ SP
 
   .fee-table table tbody tr:first-child th {
     border-top:1px solid #CCC;
-    border-top-left-radius: 20px;
-    border-top-right-radius: 20px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
   }
 
   .fee-table table tbody tr:last-child th {
@@ -1304,7 +1319,7 @@ SP
 
   .fee-table table tbody tr:last-child td:last-child,
   .fee-table table tbody tr:last-child td:last-child::before {
-    border-bottom-left-radius: 20px;
+    border-bottom-left-radius: 10px;
   }
 
   .fee-table table tbody tr .fee-course {

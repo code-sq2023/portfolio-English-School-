@@ -83,7 +83,7 @@
     <nav>
       <ul class="nav-menu">
         <li class="nav-menu-item"><a href="#feature">GEAの魅力</a></li>
-        <li class="nav-menu-item"><a href="#lesson">コース</a></li>
+        <li class="nav-menu-item"><a href="#course">コース</a></li>
         <li class="nav-menu-item"><a href="#fee">授業料</a></li>
         <li class="nav-menu-item"><a href="#voice">受講者の声</a></li>
         <li class="nav-menu-item"><a href="#news">お知らせ</a></li>
@@ -450,13 +450,13 @@
 
       <section id="contact">
         <h2 class="sec-title"><span class="ja">お問い合わせ</span><br class="sp-only"><span class="en">-CONTACT-</span></h2>
-        <form action="" class="contact-form">
+        <form action="" class="contact-form" method="post">
           <p class="contact-text">無料体験レッスン申し込み</p>
           <dl class="contact-free-lesson">
             <dt><span class="required">必須</span>希望日</dt>
             <dd>
-              <span class="caution">開校時間 月-金:10:00-21:00 土:10:00-17:00 休校：日・祝日・年末年始</span>
-              <input type="date" name="date" id="date">
+              <span class="caution">開校時間 月-金:10:00-21:00 土:10:00-17:00  休校:日・祝日・年末年始</span>
+              <input type="date" name="preferred-date" id="preferred-date" class="preferred-date">
             </dd>
             <dt><span class="required">必須</span>希望時間帯</dt>
             <dd>
@@ -477,39 +477,39 @@
             <dt><span class="required">必須</span>希望コース</dt>
             <dd>
               <span class="caution">オンラインコース受講をご希望の場合は「ご希望のコース」と「オンラインコースを希望」の2つにチェックしてください。</span>
-              <input type="checkbox" name="infant" value="infant" id="infant"><span>幼児コース</span><br>
-              <input type="checkbox" name="elementary" value="elementary" id="infant"><span>小学生コース</span><br>
-              <input type="checkbox" name="middle" value="middle" id="middle"><span>中学生コース</span><br>
-              <input type="checkbox" name="high" value="high" id="high"><span>高校生コース</span><br>
-              <input type="checkbox" name="daily" value="daily" id="daily"><span>日常英会話コース</span><br>
-              <input type="checkbox" name="business" value="business" id="business"><span>ビジネス英会話コース</span><br>
-              <input type="checkbox" name="online" value="online" id="online"><span>オンラインコースを希望</span>
+              <input type="checkbox" name="course" value="infant" id="infant"><span>幼児コース</span><br>
+              <input type="checkbox" name="course" value="elementary" id="elementary"><span>小学生コース</span><br>
+              <input type="checkbox" name="course" value="middle" id="middle"><span>中学生コース</span><br>
+              <input type="checkbox" name="course" value="high" id="high"><span>高校生コース</span><br>
+              <input type="checkbox" name="course" value="daily" id="daily"><span>日常英会話コース</span><br>
+              <input type="checkbox" name="course" value="business" id="business"><span>ビジネス英会話コース</span><br>
+              <input type="checkbox" name="course" value="online" id="online"><span>オンラインコースを希望</span>
             </dd>
           </dl>
           <p class="contact-text">受講される方</p>
           <dl>
             <dt><span class="required">必須</span>お名前(漢字)</dt>
-            <dd><input type="text" name="name1" class="name1" required></dd>
+            <dd><input type="text" name="name1" class="name1"></dd>
             <dt><span class="required">必須</span>お名前(フリガナ)</dt>
-            <dd><input type="text" name="name2" class="name2" required></dd>
+            <dd><input type="text" name="name2" class="name2"></dd>
             <dt><span class="required">必須</span>生年月日</dt>
             <dd> 
-              <select name="year" class="year" id="year" required>
+              <select name="year" class="year" id="year">
               <option value="">選択</option>
             </select>
             年
-            <select name="month" class="month" id="month" required>
+            <select name="month" class="month" id="month">
               <option value="">選択</option>
             </select>
             月
-            <select name="day" class="day" id="day" required>
+            <select name="day" class="day" id="day">
               <option value="">選択</option>
             </select>
             日
             </dd>
             <dt><span class="required">必須</span>学年・ご職業</dt>
             <dd> 
-              <select name="job" class="job" required>
+              <select name="job" class="job">
                 <option value="">選択</option>
                 <option value="幼児">幼児</option>
                 <option value="小学6年生">小学生</option>
@@ -523,17 +523,17 @@
               </select>
             </dd>
             <dt><span class="required">必須</span>メールアドレス</dt>
-            <dd><input type="email" name="email" class="email" id="email" required></dd>
+            <dd><input type="text" name="email" class="email" id="email"></dd>
             <dt><span class="required">必須</span>電話番号(半角)</dt>
-            <dd><input type="tel" name="tel" size="3" maxlength="5">-<input type="tel" name="tel" size="3"  maxlength="5">-<input type="tel" name="tel" size="3"  maxlength="4" required></dd>
+            <dd><input type="tel" name="tel" size="3" class="tel1" maxlength="5">-<input type="tel" name="tel" size="3" class="tel2"  maxlength="5">-<input type="tel" name="tel" size="3" class="tel3" maxlength="4"></dd>
           </dl>
           <p class="contact-text">資料送付先・ご質問</p>
           <dl>            
             <dt><span class="required">必須</span>郵便番号(半角)</dt>
-            <dd><input type="text" class="zip1" size="3" maxlength="3" required>-<input type="text" class="zip2" size="4" maxlength="4" required><button type="button" class="zip-btn">住所自動入力</button></dd>
+            <dd><input type="text" class="zip1" size="3" maxlength="3" >-<input type="text" class="zip2" size="4" maxlength="4"><button type="button" class="zip-btn">住所自動入力</button></dd>
             <dt><span class="required">必須</span>都道府県</dt>
             <dd>
-              <select name="pref"  class="pref" required>
+              <select name="pref"  class="pref">
                 <option value="">都道府県</option>
                 <option value="北海道">北海道</option>
                 <option value="青森県">青森県</option>
@@ -584,17 +584,17 @@
                 <option value="沖縄県">沖縄県</option>
               </select>
             </dd>
-            <dt><span class="required">必須</span>市町村区</dt>
-            <dd><input type="text" id="locality" class="address1"  required></dd>
-            <dt><span class="required">必須</span>町域</dt>
-            <dd><input type="text" id="street-address" class="address2" required></dd>
-            <dt>それ以降の住所</dt>
+            <dt><span class="required">必須</span>市区町村</dt>
+            <dd><input type="text" id="locality" class="address1"></dd>
+            <dt><span class="required">必須</span>町域・番地</dt>
+            <dd><input type="text" id="street-address" class="address2"></dd>
+            <dt>建物名など</dt>
             <dd><input type="text" id="extended-address" class="p-extended-address"></dd>
             <dt>ご意見・ご質問</dt>
             <dd><textarea name="" id="" rows="5"></textarea></dd>
           </dl>
           <div class="contact-btn">
-            <input type="submit" value="送信する">
+            <input class="submit-btn" type="submit" value="送信する">
           </div>
         </form>
       </section><!-- /contact -->
@@ -617,6 +617,7 @@
     <p class="copyright">&copy;2024 GEA,Inc. All Rights Reserved.</p>
   </footer>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="https://cdn.rawgit.com/osamutake/japanese-holidays-js/v1.0.10/lib/japanese-holidays.min.js"></script>
   <script src="https://kit.fontawesome.com/6605c14f01.js" crossorigin="anonymous"></script>
   <script src="./swiper/swiper-bundle.min.js"></script> 
   <script type="text/javascript" src="//jpostal-1006.appspot.com/jquery.jpostal.js"></script>
