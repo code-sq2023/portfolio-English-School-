@@ -284,17 +284,25 @@ header {
 .header-item{
   margin-left: 15px;
 }
-.header-item a{
+.header-item a,
+.header-sns
+{
   display: inline-block;
   width: 100%;
   height: 100%;
   transition: 0.3s;
 }
 
-.header-item a:hover {
+.header-sns {
+  cursor: pointer;
+}
+
+.header-item a:hover ,
+.header-sns:hover
+{
   opacity: 0.5;
 }
-.header-item a .fa-brands{
+.header-item .fa-brands{
   font-size: 1.5rem;
   color: #000;
 }
@@ -348,7 +356,14 @@ nav.active {
   text-align: center;
 }
 
-.nav-menu .nav-menu-item a:hover {
+.nav-sns-item {
+  transition: 0.3s ease-in;
+  cursor: pointer;
+}
+
+.nav-menu .nav-menu-item a:hover,
+.nav-sns-item:hover
+{
   opacity: 0.5;
 }
 
@@ -360,7 +375,7 @@ nav.active {
 .nav-menu .nav-menu-item .nav-sns .nav-sns-item:first-child {
   margin-right: 10px;
 }
-.nav-menu .nav-menu-item .nav-sns .nav-sns-item a .fa-brands{
+.nav-menu .nav-menu-item .nav-sns .nav-sns-item .fa-brands{
   font-size: 2rem;
   color: #FFF;
 }
