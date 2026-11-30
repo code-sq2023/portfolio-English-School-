@@ -524,14 +524,14 @@ course
 }
 
 .course-title {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 600;
   margin-bottom: 20px;
 }
 
 .course-feature-title {
   margin-bottom: 20px;
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 500;
 }
 
