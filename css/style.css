@@ -9,7 +9,11 @@
  @font-face {
   font-family: "Paytone One";
   src: url("../googlefonts/PaytoneOne-Regular.ttf")format("truetype");
-}  
+}
+
+:root {
+  --main-color: #FF5757;
+}
 
 html{
   font-size: 100%;
@@ -19,11 +23,12 @@ body {
   color: #333;
   box-sizing: border-box;
   font-family: 'Noto Sans JP', sans-serif;
-  overflow-x: hidden;
 }
 
 img {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 ul {
@@ -59,35 +64,12 @@ a {
   display: none;
 }
 
-.catchcopy a, .contact-btn input{
-  width: 300px;
-  border-radius: 5px;
-  border: 2px solid #FF5757;
-  padding: 10px 15px;
-  color: #FF5757;
-  background-color: #FFF;
-  font-size: 1.25rem;
-  font-weight: 500;
-  transition: 0.3s ease-out;
-  background-position: 0% 50%;
-  background-size: 200% auto;
-}
-
-.contact-btn {
-  text-align: center;
-}
-
-.catchcopy a:hover, .contact-btn input:hover {
-  background-color: #FF5757;
-  color: #FFF;
-}
-
 .return-btn {
   position: fixed;
   width: 40px;
   height: 40px;
   background-color: #FFF;
-  border: 3px solid #FF5757;
+  border: 3px solid  var(--main-color);
   bottom: 20%;
   right: 30px;
   cursor: pointer;
@@ -110,7 +92,7 @@ a {
   position: absolute;
   width: 22px;
   height: 5px;
-  background-color: #FF5757;
+  background-color: var(--main-color);
   top: 13px;
 }
 
@@ -121,6 +103,43 @@ a {
 .return-btn::after {
   transform: rotate(-45deg);
   left: 0;
+}
+.course-contact-button,
+.submit-button{
+  width: 300px;
+  border-radius: 5px;
+  padding: 10px 15px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  transition: 0.3s ease-out;
+  background-position: 0% 50%;
+  background-size: 200% auto;
+}
+
+.free-trial-button {
+  color: #FFF;
+  background-color: var(--main-color);
+  border: 2px solid var(--main-color);
+}
+
+.free-trial-button:hover {
+  background-color: #FFF;
+  color: var(--main-color);
+}
+
+.brochure-button {
+  color: #FFF;
+  background-color: #2a3e99;
+  border: 2px solid #2a3e99;
+}
+
+.brochure-button:hover {
+  background-color: #FFF;
+  color: #2a3e99;
+}
+
+.contact-button {
+  text-align: center;
 }
 
 .loading {
@@ -151,7 +170,7 @@ a {
   font-weight: 700;
   font-size: 5rem;
   font-weight: 600;
-  color: #FF5757;
+  color: var(--main-color);
 }
 
 .loading-letter{
@@ -266,28 +285,34 @@ header {
   align-items: center;
 }
 
-.header-item a .header-info,
-.header-item a .header-contact{
+.free-trial-contact, 
+.brochure-contact {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   border-radius: 4px;
   vertical-align: bottom;
-  width: 190px;
-  height: 40px;
+ 
   object-fit: cover;
 }
 
 .header-list {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+}
+
+.header-item:nth-child(1),
+.header-item:nth-child(2) {
+  width: 190px;
+  height: 60px;
 }
 
 .header-item{
   margin-left: 15px;
 }
-.header-item a,
-.header-sns
-{
-  display: inline-block;
+.header-item a{
+  display: block;
   width: 100%;
   height: 100%;
   transition: 0.3s;
@@ -302,19 +327,20 @@ header {
 {
   opacity: 0.5;
 }
-.header-item .fa-brands{
+
+.header-item .fa-brands {
   font-size: 1.5rem;
   color: #000;
 }
-.pc-menu-btn {
+.pc-menu-button {
   width: 25px;
   height: 30px;
   cursor: pointer;
 }
 
-.pc-menu-btn .fa-bars {
+.pc-menu-button .fa-bars {
   font-size: 1.875rem;
-  color: #FF5757;
+  color: var(--main-color);
 }
 
 nav {
@@ -326,7 +352,8 @@ nav {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: #FF5757;
+  background-color: rgba(226, 226, 226, 0.8);
+  backdrop-filter: blur(20px);
   top: 0;
   left: 0;
   width: 100%;
@@ -351,7 +378,7 @@ nav.active {
   display: block;
   font-size: 1.25rem;
   font-weight: 600;
-  color: #FFF;
+  color: #333;
   transition: 0.3s ease-in;
   text-align: center;
 }
@@ -377,14 +404,14 @@ nav.active {
 }
 .nav-menu .nav-menu-item .nav-sns .nav-sns-item .fa-brands{
   font-size: 2rem;
-  color: #FFF;
+  color: #333;
 }
 
 
-.close-btn .fa-xmark{
+.close-button .fa-xmark{
   position: fixed;
   font-size: 2rem;
-  color: #FFF;
+  color: #333;
   top: 20px;
   right: 30px;
   cursor: pointer;
@@ -424,7 +451,7 @@ mainvisual
   line-height: 1.5;
   margin-bottom: 30px;
   color: #333;
-  text-shadow: 3px 3px 5px #ffffff;
+  text-shadow: 3px 3px 5px #FFF;
 }
 
 
@@ -440,7 +467,7 @@ mainvisual
   max-width: 250px;
   height: auto;
   aspect-ratio: 1/1;
-  background-color: #FF5757;
+  background-color: var(--main-color);
   border-radius: 50%;
   display: flex;
   justify-content: center;
@@ -487,7 +514,7 @@ feature
 }
 .feature-box span i {
   font-size: 3rem;
-  color: #FF5757;
+  color: var(--main-color);
 }
 
 .feature-title{
@@ -553,6 +580,41 @@ course
 .course-feature-desc:not(:last-child) {
   margin-bottom: 10px;
 }
+
+.course-contact {
+  padding: 60px 0;
+}
+
+.course-contact-buttons {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.course-contact-button {
+  margin:0 20px;
+  text-align: center;
+}
+
+.course-contact-tell {
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.fa-phone {
+  font-size: 2rem;
+  color: var(--main-color);
+  margin:0 10px;
+}
+
+.course-contact-tel-number {
+  font-size: 2rem;
+  color: var(--main-color);
+}
+
+
+
 /*************************************************
 price
 *************************************************/
@@ -629,6 +691,7 @@ price
   font-size: 1.125rem;
   text-align: center;
 }
+
 .fee-table table tbody tr .fee-course {
   font-size: 1.25rem;
   background-color: #f1f1f1;
@@ -709,68 +772,7 @@ slider
   object-fit: cover;
   border-radius: 10px;
 }
-/*************************************************
-news
-*************************************************/
-#news {
-  background-color: #FFF;
-  padding-top: 120px;
-}
 
-.news-list {
-  border: 3px solid #CCC;
-  border-radius: 5px;
-  padding: 20px 30px;
-  overflow-y: scroll;
-  height: 170px;
-}
-.news-item {
-  width: 100%;
-  display: flex;
-}
-.news-item:not(:last-child) {
-  margin-bottom: 20px;
-}
-.date {
-  flex: 0 0 120px;
-  margin-right: 10px;
-}
-.tag {
-  display: inline-block;
-  padding: 0 5px;
-  border-radius: 50px;
-  color: #FFF;
-  font-size: 0.8rem;
-  flex: 0 0 130px;
-  text-align: center;
-  line-height: 2;
-}
-
-.campaign {
-  background-color: rgb(76, 202, 252);
-}
-
-.event {
-  background-color: rgb(247, 119, 140);
-}
-
-.topic {
-  background-color: rgb(106, 81, 250);
-}
-.new {
-  background-color: #ff57db;
-}
-.info-content {
-  padding-left: 30px;
-  flex: 0 0 auto;
-}
-.info-content a {
-  color: #333;
-  position: relative
-}
-.info-content a:hover{
-  text-decoration: underline;
-}
 /*************************************************
 q-a
 *************************************************/
@@ -813,7 +815,7 @@ details .question {
 }
 
 details .answer {
-  background-color: #FF5757;
+  background-color: var(--main-color);
   color: #FFF;
 }
 
@@ -889,10 +891,19 @@ access
 }
 .access-icon {
   margin-right: 10px;
+  color: #333;
+  font-size: 1rem;
+  margin: 0;
 }
 .school-info dd {
  width: 70%;
+ font-weight: 600;
 }
+
+.access-tell-number {
+  color: var(--main-color);
+}
+
 .access-map {
   width: 50%;
 }
@@ -910,10 +921,37 @@ iframe {
   left: 0;
 }
 /*************************************************
-contact
+free-trial, brochure
 *************************************************/
-#contact {
+#free-trial {
+  padding-top: 120px;
+}
+
+#brochure {
   padding: 120px 0;
+}
+
+.free-trial-text ,
+.brochure-text {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 60px;
+  color: #333;
+  line-height: 2;
+}
+
+.free-trial-text .fa-phone,
+.brochure-text .fa-phone {
+  font-size: 1.125rem;
+  color: var(--main-color);
+  margin:0 10px;
+}
+
+.free-trial-text-emp,
+.brochure-text-emp {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--main-color);
 }
 
 .contact-text {
@@ -935,7 +973,7 @@ dl {
 .contact-form dl dt, .contact-form dl dd {
   border-bottom: 1px solid #CCC;
   border-left: 1px solid #CCC;
-  padding: 30px;
+  padding: 30px 20px;
 }
 
 .contact-form dl dt {
@@ -944,6 +982,7 @@ dl {
   font-weight: 600;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   border-left: 1px solid #CCC;
 }
 
@@ -952,7 +991,7 @@ dl {
   border-right: 1px solid #CCC;
 }
 .required {
-  background-color: #FF5757;
+  background-color: var(--main-color);
   color: #FFF;
   padding: 1px 3px;
   font-size: 0.875rem;
@@ -970,25 +1009,30 @@ dl {
 input, select, textarea {
   border: 1px solid #CCC;
   border-radius: 5px;
+  margin-bottom: 10px;
 }
 
-input[type="radio"], input[type="checkbox"] {
+input[type="checkbox"] {
   margin-right: 10px;
 }
 
-input[type="radio"]:first-child + span, input[type="checkbox"]:not(:last-child) + span{
+
+input[type="checkbox"]:not(:last-child) + span{
   margin-right: 20px;
 }
-input[type="date"], select {
+
+.preferred-date, select {
   color: #333;
-  padding-left: 5px;
 }
 
-input:not([type="date"]), textarea{
+input, textarea, select{
   padding: 10px 20px;
 }
 
-input[type="date"].error,
+.preferred-date, input[type="checkbox"], select {
+  cursor: pointer;
+}
+
 select.error,
 input[type="checkbox"].error,
 input[type="text"].error,
@@ -1002,7 +1046,7 @@ input[type="tel"].error {
   font-size: 0.875rem;
   margin-top: 5px;
 }
-.zip-btn {
+.zip-button {
   border: 1px solid #CCC;
   border-radius: 5px;
   background: #333;
@@ -1015,12 +1059,8 @@ input[type="tel"].error {
   width: 10%;
 }
 
-.lesson-time {
-  width: 15%
-}
-
-.job, .pref {
-  width: 15%;
+.lesson-time, .job, .pref {
+  width: 300px;
 }
 
 .name1, .name2, .email, .p-locality, .p-street-address, .address1, .address2, .p-extended-address, textarea {
@@ -1032,7 +1072,7 @@ footer
 *************************************************/
 
 footer {
-  background-color: #FF5757;
+  background-color: var(--main-color);
   padding: 30px;
 }
 
@@ -1067,16 +1107,25 @@ SP
     padding: 8px;
   }
 
+  .course-contact-button,
+  .submit-button {
+    font-size: clamp(0.875rem, 3vw, 1.125rem);
+    width: clamp(240px, 40vw, 300px);
+    margin-bottom: 20px;
+  }
+
+
   .sec-title {
     line-height: 1;
   }
 
   .sec-title .ja {
-    font-size: 1.5rem;
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
   }
   .sec-title .en {
     display: block;
     font-size: 0.8rem;
+    font-size: clamp(0.8rem, 3vw, 1rem);
     margin: 10px auto 0 auto;
   }
   .sp-only {
@@ -1097,17 +1146,21 @@ SP
   /*************************************************
   header
   *************************************************/
-  
+  header{
+    overflow-x: auto;
+  }
+
   .header-pc {
     display: none;
-   }
-
+  }
+  
   .header-sp {
     display: block;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 70px;
+    height: 90px;
+    min-width: 350px;
    }
 
    .sp-logo {
@@ -1116,7 +1169,7 @@ SP
    }
 
    .sp-logo a {
-    display: inline-block;
+    display: inline;
     width: 100%;
     height: 100%;
    }
@@ -1135,11 +1188,21 @@ SP
    }
 
   .header-sp-item {
-    background-color: #FF5757;
-    padding: 10px 0;
     width: 70px;
     cursor: pointer;
     transition: 0.3s ease-in;
+  }
+  
+  .header-sp-free-trial {
+    background-color: var(--main-color);
+  }
+
+  .header-sp-brochure {
+    background-color: #2a3e99;
+  }
+
+  .header-sp-menu {
+    background-color: rgb(68, 68, 68);
   }
 
   .header-sp-item:hover {
@@ -1151,14 +1214,15 @@ SP
   }
 
   .header-sp-item a,
-  .header-sp-item:nth-child(3) {
+  .header-sp-item {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
   }
 
-  .header-sp-item a .fa-phone, 
-  .header-sp-item a .fa-envelope,
+  .header-sp-item a .fa-paperclip, 
+  .header-sp-item a .fa-school,
   .header-sp-item .fa-bars {
     font-size: 1.125rem;
     margin: 0 auto 5px auto;
@@ -1266,6 +1330,22 @@ SP
     width: 100%;
   }
 
+  .course-contact-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .course-contact-tell {
+    font-size: clamp(0.875rem, 3vw, 1.125rem);
+  }
+
+  .course-contact-tell .fa-phone {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+  .course-contact-tel-number {
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+  }
+
   /*************************************************
   fee
   *************************************************/
@@ -1274,13 +1354,13 @@ SP
   }
   
   .fee-text, .fee-good-deal {
-    font-size: 1.125rem;
+    font-size: clamp(1rem, 3vw ,1.25rem);
     text-align: left;
   }
 
   .fee-text .fee-emp,
   .fee-good-deal .fee-emp{
-    font-size: 1.25rem;
+    font-size: clamp(1.125rem, 3vw, 1.35rem);
   }
 
   .head{
@@ -1292,6 +1372,7 @@ SP
     width: 100%;
     border-left: 1px solid #CCC;
   }
+
   .fee-table table tbody tr td {
     position: relative;
     height: 40px;
@@ -1302,14 +1383,15 @@ SP
     right: 0%;
     display: inline-block;
     height: 100%;
-    font-size: clamp(0.625rem, 2vw, 1.25rem);
+    font-size: clamp(0.825rem, 3vw, 1.25rem);
     padding: 9px;
-    width:70%;
+    width:55%;
   }
+
   .fee-table table td:before {
     background-color: #fdbb40;
     content: attr(data-label);
-    font-size: clamp(0.625rem, 2vw, 1.25rem);
+    font-size: clamp(0.825rem, 2.4vw, 1.25rem);
     font-weight: 600;
     padding-left: 5px;
     text-align: left;
@@ -1318,7 +1400,7 @@ SP
     position: absolute;
     top: 0;
     left: 0;
-    width: 30%;
+    width: 45%;
     height: 100%;
  }
 
@@ -1351,7 +1433,7 @@ SP
     padding-top: 90px;
   }
   .voice-text {
-    font-size: 1.2rem;
+    font-size: clamp(1.125rem, 3vw, 1.5rem);
   }
   .voice-list {
     flex-direction: column;
@@ -1364,19 +1446,7 @@ SP
   .voice-item:not(:last-child) {
     margin-bottom: 20px;
   }
-  /*************************************************
-  news
-  *************************************************/
-  #news {
-    padding-top: 90px;
-  }
-  .news-item {
-    flex-wrap: wrap;
-  }
-  .info-content {
-    width: 100%;
-    padding-left: 0;
-  }
+  
   /*************************************************
   q-a
   *************************************************/
@@ -1415,11 +1485,25 @@ SP
     height: 40%;
   }
   /*************************************************
-  contact
+  free-trial, brochure
   *************************************************/
-  #contact {
+  #free-trial {
+    padding-top: 90px;
+  }
+  #brochure {
     padding: 90px 0;
   }
+
+  .free-trial-text ,
+  .brochure-text {
+    font-size: clamp(1rem, 3vw, 1.125rem);
+  }
+
+  .free-trial-text-emp,
+  .brochure-text-emp {
+    font-size: clamp(1rem, 3vw, 1.125rem);
+  }
+
   .contact-form {
     width: 100%;
   }
@@ -1436,10 +1520,6 @@ SP
   .contact-form dl dt {
     border-right: 1px solid #CCC;
   }
-  .contact-btn.submit a {
-    width: 100%;
-    font-size: 1rem;
-  }
   
   input[type="radio"]:first-child + span, input[type="checkbox"]:not(:last-child) + span {
     font-size: 0.875rem;
@@ -1452,14 +1532,11 @@ SP
   .year, .month, .day  {
     width: 20%;
   }
-  
-  .lesson-time {
-    width: 35%
-  }
-  
-  .job, .pref {
-    width: 35%;
-  }
+   
+  .lesson-time, .job, .pref {
+    width: 100%;
+    font-size: 0.875rem;
+  } 
   /*************************************************
   footer
   *************************************************/

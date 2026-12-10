@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="format-detection" content="telephone=no">
   <meta name="description" content="英会話学校GEAのwebサイトです。">
   <meta name="robots" content="noindex">
   <meta property="og:title" content="GEA -Global English Academy-">
@@ -47,13 +48,13 @@
         <div class="header-block">
           <ul class="header-list">
             <li class="header-item">
-              <a href="#">
-                <img src="./img/header-info.png" width="190" height="40" alt="電話番号:03-0000-0000 受付時間: 10:00~17:00(土・祝日を除く)" class="header-info">
+              <a href="#free-trial">
+                <img src="./img/free-trial-contact.png" width="190" height="60" alt="無料レッスンを申し込む" class="header-info">
               </a>
             </li>
             <li class="header-item">
-              <a href="#contact">
-                <img src="./img/header-contact.png"  width="160" height="40" alt="無料レッスン・資料請求を申し込む" class="header-contact">
+              <a href="#brochure">
+                <img src="./img/brochure-contact.png"  width="190" height="60" alt="資料請求" class="header-contact">
               </a>
             </li>
             <li class="header-item header-sns">
@@ -61,7 +62,7 @@
             </li>
             <li class="header-item header-sns">
               <i class="fa-brands fa-instagram"></i>
-            <li class="header-item pc-menu-btn">
+            <li class="header-item pc-menu-button">
               <i class="fa-solid fa-bars"></i>
             </li>
           </ul>
@@ -77,16 +78,16 @@
         </a>
       </h1>
       <ul class="header-sp-list">
-        <li class="header-sp-item">
-          <a href="#">
-            <i class="fa-solid fa-phone"></i>
-            <span class="header-sp-caption">電話</span>
+        <li class="header-sp-item header-sp-free-trial">
+          <a href="#free-trial">
+            <i class="fa-solid fa-school"></i>
+            <span  class="header-sp-caption">無料体験<br>レッスン<br></span>
           </a>
         </li>
-        <li class="header-sp-item">
-          <a href="#contact">
-            <i class="fa-regular fa-envelope"></i>
-            <span  class="header-sp-caption">無料レッスン<br>資料請求</span>
+         <li class="header-sp-item header-sp-brochure">
+          <a href="#brochure">
+            <i class="fa-solid fa-paperclip"></i>
+            <span  class="header-sp-caption">資料請求</span>
           </a>
         </li>
         <li class="header-sp-item header-sp-menu">
@@ -101,10 +102,10 @@
         <li class="nav-menu-item"><a href="#course">コース</a></li>
         <li class="nav-menu-item"><a href="#fee">授業料</a></li>
         <li class="nav-menu-item"><a href="#voice">受講者の声</a></li>
-        <li class="nav-menu-item"><a href="#news">お知らせ</a></li>
         <li class="nav-menu-item"><a href="#q-a">よくあるご質問</a></li>
         <li class="nav-menu-item"><a href="#access">アクセス</a></li>
-        <li class="nav-menu-item"><a href="#contact">お問い合わせ</a></li>
+        <li class="nav-menu-item"><a href="#free-trial">無料レッスン申し込み</a></li>
+        <li class="nav-menu-item"><a href="#brochure">資料請求</a></li>
         <li class="nav-menu-item">
           <ul class="nav-sns">
             <li class="nav-sns-item">
@@ -117,7 +118,7 @@
         </li>
       </ul>
     
-      <div class="close-btn">
+      <div class="close-button">
         <i class="fa-solid fa-xmark"></i>
       </div>
     </nav>
@@ -286,12 +287,19 @@
             </ul>
           </div>
         </div>
+        <div class="course-contact">     
+          <div class="course-contact-buttons">
+            <a href="#free-trial" class="course-contact-button free-trial-button">無料体験レッスンを申し込む</a>
+            <a href="#brochure" class="course-contact-button brochure-button">資料請求する</a>
+          </div>
+          <p class="course-contact-tell">電話番号<i class="fa-solid fa-phone"></i><span class="course-contact-tel-number">03-0000-0000</span></p>
+        </div>
       </section><!--/course-->
-
+      
       <section id="fee">
         <h2 class="sec-title"><span class="ja">授業料</span><br class="sp-only"><span class="en">-LESSON FEE-</span></h2>
         <p class="fee-text">授業料は月額制になります。<span class="fee-emp">1年以上継続して受講すると『継続割』</span>が適用され、<span class="fee-emp">受講料が10%割引</span>でお得！！</p>
-        <p class="fee-good-deal">初めて当校へ入校された方は<span class="fee-emp">初回の授業料は無料</span>で受講できます！！</p>
+        <p class="fee-good-deal">初めて当校へ入校される方は<span class="fee-emp">無料体験レッスンとして最初の1ヶ月は無料</span>で受講できます！！</p>
         <div class="fee-table">
           <table>
             <thead>
@@ -320,7 +328,7 @@
                 <td data-label="月額料金(『継続割』適用後)"class="fee-discount"><span class="fee-detail">￥8,100</span></td>
               </tr>
               <tr>
-                <th class="fee-course">中高生コース</th>
+                <th class="fee-course">中学生コース・高校生コース</th>
                 <td data-label="入会金"><span class="fee-detail">￥10,000</span></td>
                 <td data-label="教材費"><span class="fee-detail">￥20,000</span></td>
                 <td data-label="月額料金"><span class="fee-detail">￥12,000</span></td>
@@ -345,7 +353,7 @@
                 <td data-label="入会金"><span class="fee-detail">各コースの料金と同額</span></td>
                 <td data-label="教材費"><span class="fee-detail">各コースの料金と同額</span></td>
                 <td data-label="月額料金"><span class="fee-detail">各コースの料金と同額</span></td>
-                <td data-label="月額料金(『継続割』適用後)" class="fee-discount"><span class="fee-detail">各コース料金と同額</span></td>
+                <td data-label="月額料金(『継続割』適用後)" class="fee-discount"><span class="fee-detail">各コースの料金と同額</span></td>
               </tr>
             </tbody>
           </table>
@@ -393,32 +401,13 @@
         </ul>
       </section><!--/voice -->
 
-      <section id="news">
-        <h2 class="sec-title"><span class="ja">お知らせ</span><br class="sp-only"><span class="en">-NEWS-</span></h2>
-
-        <ul class="news-list">
-          <li class="news-item">
-            <span class="date">2026.☓☓.☓☓</span><span class="tag campaign">キャンペーン</span><span class="info-content"><a href="javascript:void(0)"><span class="tag new">-NEWS-</span>【開校５周年記念 ☓月☓☓~☓☓日限定 全レッスン対象】年間レッスン料30％オフキャンペーン</a></span>
-          </li>
-          <li class="news-item">
-            <span class="date">2026.☓☓.☓☓</span><span class="tag event">イベント</span><span class="info-content"><a href="javascript:void(0)">イベントのお知らせ</a></span>
-          </li>
-          <li class="news-item">
-            <span class="date">2026.☓☓.☓☓</span><span class="tag topic">トピックス</span><span class="info-content"><a href="javascript:void(0)">【小学生・中高生コース】今お申し込みなら、年間レッスン料30%オフキャンペーン</a></span>
-          </li>
-          <li class="news-item">
-            <span class="date">2026.☓☓.☓☓</span><span class="tag topic">トピックス</span><span class="info-content"><a href="javascript:void(0)">【幼児コース】今お申し込みなら、年間レッスン料30%オフキャンペーン</a></span>
-          </li>
-        </ul>
-      </section><!--/news-->
-
       <section id="q-a">
         <h2 class="sec-title"><span class="ja">よくあるご質問</span><br class="sp-only"><span class="en">-Q&A-</span></h2>
         <div class="q-a-contents">
-          <details class="details">            <summary class="question">無料レッスンではどんなことを体験できますか？<span class="icon"></span></summary>
-            <p class="answer">無料レッスンでは、実際の授業の雰囲気を体験していただけます。簡単な英会話の練習やレベルチェックを行い、お客様に合ったクラスや学習プランをご提案します。</p>
+          <details class="details">            <summary class="question">無料体験レッスンではどんなことを体験できますか？<span class="icon"></span></summary>
+            <p class="answer">無料体験レッスンでは、初めて入校する方のために最初の1ヶ月間、実際の授業の雰囲気を無料で体験していただけます。簡単な英会話の練習やレベルチェックを行い、お客様に合ったクラスや学習プランをご提案します。</p>
           </details>
-          <details class="details">            <summary class="question">無料レッスンを受けた後、必ず入会しないといけませんか？ <span class="icon"></span></summary>
+          <details class="details">            <summary class="question">無料体験レッスンを受けた後、必ず入会しないといけませんか？ <span class="icon"></span></summary>
             <p class="answer">いいえ、体験レッスンを受けたからといって入会を強制することはありません。ご自身で納得された場合にのみ、次のステップへ進んでいただけますので、ご安心ください。</p>
           
           </details>
@@ -441,15 +430,15 @@
             <h3 class="access-title">スクール情報</h3>
             <dl class="school-info">
               <dt><i class="fa-solid fa-phone access-icon"></i>電話番号</dt>
-              <dd><a class="tel" href="tel:03-0000-0000">03-0000-0000</a></dd>
+              <dd class="access-tell-number">03-0000-0000</dd>
               <dt><i class="fa-solid fa-school address-icon"></i>住所</dt>
-              <dd>〒111-0002 東京都北区王子1丁目18-8</dd>
+              <dd>〒114-0002 東京都北区王子1丁目18-8</dd>
               <dt><i class="fa-solid fa-train-subway access-icon"></i>アクセス</dt>
               <dd>JR王子駅から徒歩５分</dd>
               <dt><i class="fa-regular fa-clock access-icon"></i>開校時間</dt>
               <dd>
                 月-金:10:00-21:00<br>
-                土:12:00-17:00<br>
+                土:10:00-17:00<br>
                 日・祝日・年末年始:休校
               </dd>
             </dl>
@@ -463,20 +452,20 @@
         </div>
       </section><!--/access-->
 
-      <section id="contact">
-        <h2 class="sec-title"><span class="ja">お問い合わせ</span><br class="sp-only"><span class="en">-CONTACT-</span></h2>
-        <form action="" class="contact-form" method="post">
-          <p class="contact-text">無料体験レッスン申し込み</p>
+      <section id="free-trial">
+        <h2 class="sec-title"><span class="ja">無料体験レッスンのお問い合わせ</span><br class="sp-only"><span class="en">-FREE TRIAL-</span></h2>
+        <p class="free-trial-text">初めて受講される方は<span class="free-trial-text-emp">『無料体験レッスン』として最初の1ヶ月は無料</span>で受講できます。<br>教室、オンラインどちらでもOK!。お電話、または以下のフォームからお申し込みください。<br>電話番号<span class="free-trial-text-emp"><i class="fa-solid fa-phone"></i>03-0000-0000</span></p>
+        <form action="" class="contact-form free-trial-form" method="post">
           <dl class="contact-free-lesson">
             <dt><span class="required">必須</span>希望日</dt>
             <dd>
               <span class="caution">開校時間 月-金:10:00-21:00 土:10:00-17:00  休校:日・祝日・年末年始</span>
-              <input type="date" name="preferred-date" id="preferred-date" class="preferred-date">
+              <input type="text" name="preferred-date" id="preferred-date" class="preferred-date" placeholder="希望日を選択してください" readonly>
             </dd>
             <dt><span class="required">必須</span>希望時間帯</dt>
             <dd>
               <select name="lesson-time" class="lesson-time">
-                <option value="">選択</option>
+                <option value="">希望時間帯を選択してください</option>
                 <option value="10-11">10:00-11:00</option>
                 <option value="11-12">11:00-12:00</option>
                 <option value="13-14">13:00-14:00</option>
@@ -491,41 +480,23 @@
             </dd>
             <dt><span class="required">必須</span>希望コース</dt>
             <dd>
-              <span class="caution">オンラインコース受講をご希望の場合は「ご希望のコース」と「オンラインコースを希望」の2つにチェックしてください。</span>
-              <input type="checkbox" name="course" value="infant" id="infant"><span>幼児コース</span><br>
-              <input type="checkbox" name="course" value="elementary" id="elementary"><span>小学生コース</span><br>
-              <input type="checkbox" name="course" value="middle" id="middle"><span>中学生コース</span><br>
-              <input type="checkbox" name="course" value="high" id="high"><span>高校生コース</span><br>
-              <input type="checkbox" name="course" value="daily" id="daily"><span>日常英会話コース</span><br>
-              <input type="checkbox" name="course" value="business" id="business"><span>ビジネス英会話コース</span><br>
-              <input type="checkbox" name="course" value="online" id="online"><span>オンラインコースを希望</span>
+              <span class="caution">オンラインコース受講をご希望の場合は「希望コース」と「オンラインコースを希望」の2つにチェックしてください。</span>
+              <input type="checkbox" name="free-trial-course" value="infant" id="infant"><span>幼児コース</span><br>
+              <input type="checkbox" name="free-trial-course" value="elementary" id="elementary"><span>小学生コース</span><br>
+              <input type="checkbox" name="free-trial-course" value="middle" id="middle"><span>中学生コース</span><br>
+              <input type="checkbox" name="free-trial-course" value="high" id="high"><span>高校生コース</span><br>
+              <input type="checkbox" name="free-trial-course" value="daily" id="daily"><span>日常英会話コース</span><br>
+              <input type="checkbox" name="free-trial-course" value="business" id="business"><span>ビジネス英会話コース</span><br>
+              <input type="checkbox" name="free-trial-course" value="online" id="online"><span>オンラインコースを希望</span>
             </dd>
-          </dl>
-          <p class="contact-text">受講される方</p>
-          <dl>
-            <dt><span class="required">必須</span>お名前(漢字)</dt>
-            <dd><input type="text" name="name1" class="name1"></dd>
+            <dt><span class="required">必須</span>お名前</dt>
+            <dd><input type="text" name="name1" class="name1 free-trial-name1"></dd>
             <dt><span class="required">必須</span>お名前(フリガナ)</dt>
-            <dd><input type="text" name="name2" class="name2"></dd>
-            <dt><span class="required">必須</span>生年月日</dt>
-            <dd> 
-              <select name="year" class="year" id="year">
-              <option value="">選択</option>
-            </select>
-            年
-            <select name="month" class="month" id="month">
-              <option value="">選択</option>
-            </select>
-            月
-            <select name="day" class="day" id="day">
-              <option value="">選択</option>
-            </select>
-            日
-            </dd>
+            <dd><input type="text" name="name2" class="name2 free-trial-name2"></dd>
             <dt><span class="required">必須</span>学年・ご職業</dt>
             <dd> 
               <select name="job" class="job">
-                <option value="">選択</option>
+                <option value="">学年・ご職業を選択してください</option>
                 <option value="幼児">幼児</option>
                 <option value="小学6年生">小学生</option>
                 <option value="中学1年生">中学生</option>
@@ -538,88 +509,117 @@
               </select>
             </dd>
             <dt><span class="required">必須</span>メールアドレス</dt>
-            <dd><input type="text" name="email" class="email" id="email"></dd>
+            <dd><input type="text" name="email" class="email free-trial-email" id="email"></dd>
             <dt><span class="required">必須</span>電話番号(半角)</dt>
             <dd><input type="tel" name="tel" size="3" class="tel1" maxlength="5">-<input type="tel" name="tel" size="3" class="tel2"  maxlength="5">-<input type="tel" name="tel" size="3" class="tel3" maxlength="4"></dd>
-          </dl>
-          <p class="contact-text">資料送付先・ご質問</p>
-          <dl>            
-            <dt><span class="required">必須</span>郵便番号(半角)</dt>
-            <dd><input type="text" class="zip1" size="3" maxlength="3" >-<input type="text" class="zip2" size="4" maxlength="4"><button type="button" class="zip-btn">住所自動入力</button></dd>
-            <dt><span class="required">必須</span>都道府県</dt>
-            <dd>
-              <select name="pref"  class="pref">
-                <option value="">都道府県</option>
-                <option value="北海道">北海道</option>
-                <option value="青森県">青森県</option>
-                <option value="秋田県">秋田県</option>
-                <option value="岩手県">岩手県</option>
-                <option value="山形県">山形県</option>
-                <option value="宮城県">宮城県</option>
-                <option value="福島県">福島県</option>
-                <option value="茨城県">茨城県</option>
-                <option value="栃木県">栃木県</option>
-                <option value="群馬県">群馬県</option>
-                <option value="千葉県">千葉県</option>
-                <option value="埼玉県">埼玉県</option>
-                <option value="東京都">東京都</option>
-                <option value="神奈川県">神奈川県</option>
-                <option value="新潟県">新潟県</option>
-                <option value="長野県">長野県</option>
-                <option value="山梨県">山梨県</option>
-                <option value="静岡県">静岡県</option>
-                <option value="愛知県">愛知県</option>
-                <option value="岐阜県">岐阜県</option>
-                <option value="三重県">三重県</option>
-                <option value="富山県">富山県</option>
-                <option value="石川県">石川県</option>
-                <option value="福井県">福井県</option>
-                <option value="和歌山県">和歌山県</option>
-                <option value="奈良県">奈良県</option>
-                <option value="滋賀県">滋賀県</option>
-                <option value="京都府">京都府</option>
-                <option value="大阪府">大阪府</option>
-                <option value="兵庫県">兵庫県</option>
-                <option value="岡山県">岡山県</option>
-                <option value="広島県">広島県</option>
-                <option value="山口県">山口県</option>
-                <option value="鳥取県">鳥取県</option>
-                <option value="島根県">島根県</option>
-                <option value="徳島県">徳島県</option>
-                <option value="香川県">香川県</option>
-                <option value="高知県">高知県</option>
-                <option value="愛媛県">愛媛県</option>
-                <option value="福岡県">福岡県</option>
-                <option value="佐賀県">佐賀県</option>
-                <option value="長崎県">長崎県</option>
-                <option value="大分県">大分県</option>
-                <option value="宮崎県">宮崎県</option>
-                <option value="熊本県">熊本県</option>
-                <option value="鹿児島県">鹿児島県</option>
-                <option value="沖縄県">沖縄県</option>
-              </select>
-            </dd>
-            <dt><span class="required">必須</span>市区町村</dt>
-            <dd><input type="text" id="locality" class="address1"></dd>
-            <dt><span class="required">必須</span>町域・番地</dt>
-            <dd><input type="text" id="street-address" class="address2"></dd>
-            <dt>建物名など</dt>
-            <dd><input type="text" id="extended-address" class="p-extended-address"></dd>
-            <dt>ご意見・ご質問</dt>
+            <dt>ご質問</dt>
             <dd><textarea name="" id="" rows="5"></textarea></dd>
           </dl>
-          <div class="contact-btn">
-            <input class="submit-btn" type="submit" value="送信する">
+          <div class="contact-button">
+            <input class="submit-button free-trial-button" type="submit" value="無料体験レッスンを申し込む">
           </div>
         </form>
-      </section><!-- /contact -->
+      </section><!-- /free-trial -->
+
+      <section id="brochure">
+         <h2 class="sec-title"><span class="ja">資料請求のお問い合わせ</span><br class="sp-only"><span class="en">-BROCHURE-</span></h2>
+         <p class="brochure-text">資料請求をご希望の方はお電話か以下のフォームからお申込みください。<br>電話番号<span class="brochure-text-emp"><i class="fa-solid fa-phone"></i>03-0000-0000</span></p>
+         <form action="" class="contact-form brochure-form" method="post">
+            <dl>
+                <dt><span class="required">必須</span>希望コース</dt>
+            <dd>
+              <span class="caution">オンラインコース受講をご希望の場合は「ご希望のコース」と「オンラインコースを希望」の2つにチェックしてください。</span>
+              <input type="checkbox" name="brochure-course" value="infant" id="infant"><span>幼児コース</span><br>
+              <input type="checkbox" name="brochure-course" value="elementary" id="elementary"><span>小学生コース</span><br>
+              <input type="checkbox" name="brochure-course" value="middle" id="middle"><span>中学生コース</span><br>
+              <input type="checkbox" name="brochure-course" value="high" id="high"><span>高校生コース</span><br>
+              <input type="checkbox" name="brochure-course" value="daily" id="daily"><span>日常英会話コース</span><br>
+              <input type="checkbox" name="brochure-course" value="business" id="business"><span>ビジネス英会話コース</span><br>
+              <input type="checkbox" name="brochure-course" value="online" id="online"><span>オンラインコースを希望</span>
+            </dd>
+              <dt><span class="required">必須</span>お名前</dt>
+              <dd><input type="text" name="name1" class="brochure-name1"></dd>
+              <dt><span class="required">必須</span>お名前(フリガナ)</dt>
+              <dd><input type="text" name="name2" class="brochure-name2"></dd>
+              <dt><span class="required">必須</span>メールアドレス</dt>
+              <dd><input type="text" name="email" class="brochure-email" id="email"></dd>
+              <dt><span class="required">必須</span>郵便番号(半角)</dt>
+              <dd><input type="text" class="zip1" size="3" maxlength="3" >-<input type="text" class="zip2" size="4" maxlength="4"><button type="button" class="zip-button">住所自動入力</button></dd>
+              <dt><span class="required">必須</span>都道府県</dt>
+              <dd>
+                <select name="pref"  class="pref">
+                  <option value="">都道府県を選択してください</option>
+                  <option value="北海道">北海道</option>
+                  <option value="青森県">青森県</option>
+                  <option value="秋田県">秋田県</option>
+                  <option value="岩手県">岩手県</option>
+                  <option value="山形県">山形県</option>
+                  <option value="宮城県">宮城県</option>
+                  <option value="福島県">福島県</option>
+                  <option value="茨城県">茨城県</option>
+                  <option value="栃木県">栃木県</option>
+                  <option value="群馬県">群馬県</option>
+                  <option value="千葉県">千葉県</option>
+                  <option value="埼玉県">埼玉県</option>
+                  <option value="東京都">東京都</option>
+                  <option value="神奈川県">神奈川県</option>
+                  <option value="新潟県">新潟県</option>
+                  <option value="長野県">長野県</option>
+                  <option value="山梨県">山梨県</option>
+                  <option value="静岡県">静岡県</option>
+                  <option value="愛知県">愛知県</option>
+                  <option value="岐阜県">岐阜県</option>
+                  <option value="三重県">三重県</option>
+                  <option value="富山県">富山県</option>
+                  <option value="石川県">石川県</option>
+                  <option value="福井県">福井県</option>
+                  <option value="和歌山県">和歌山県</option>
+                  <option value="奈良県">奈良県</option>
+                  <option value="滋賀県">滋賀県</option>
+                  <option value="京都府">京都府</option>
+                  <option value="大阪府">大阪府</option>
+                  <option value="兵庫県">兵庫県</option>
+                  <option value="岡山県">岡山県</option>
+                  <option value="広島県">広島県</option>
+                  <option value="山口県">山口県</option>
+                  <option value="鳥取県">鳥取県</option>
+                  <option value="島根県">島根県</option>
+                  <option value="徳島県">徳島県</option>
+                  <option value="香川県">香川県</option>
+                  <option value="高知県">高知県</option>
+                  <option value="愛媛県">愛媛県</option>
+                  <option value="福岡県">福岡県</option>
+                  <option value="佐賀県">佐賀県</option>
+                  <option value="長崎県">長崎県</option>
+                  <option value="大分県">大分県</option>
+                  <option value="宮崎県">宮崎県</option>
+                  <option value="熊本県">熊本県</option>
+                  <option value="鹿児島県">鹿児島県</option>
+                  <option value="沖縄県">沖縄県</option>
+                </select>
+              </dd>
+              <dt><span class="required">必須</span>市区町村</dt>
+              <dd><input type="text" id="locality" class="address1"></dd>
+              <dt><span class="required">必須</span>町域・番地</dt>
+              <dd><input type="text" id="street-address" class="address2"></dd>
+              <dt>建物名など</dt>
+              <dd><input type="text" id="extended-address" class="p-extended-address"></dd>
+            <dt>ご質問</dt>
+            <dd><textarea name="" id="" rows="5"></textarea></dd>
+          </dl>
+          </dl>      
+          <div class="contact-button">
+            <input class="submit-button brochure-button" type="submit" value="資料請求をする">
+          </div>
+         </form>
+      </section><!-- brochure-->
     </div><!--/container-->
   </main>
 
   <div class="loading">
     <p class="loading-letters"><span class="loading-letter">G</span><span class="loading-letter">E</span><span class="loading-letter">A</span></p>
     <p class="loading-text">楽しく英会話を学べるからもっと自信がつく</p>
-  </div><!--/loading-->
+  </div><!-- /loading -->
 
   <div class="return-btn"></div>
 
@@ -636,6 +636,8 @@
   <script src="https://kit.fontawesome.com/6605c14f01.js" crossorigin="anonymous"></script>
   <script src="./swiper/swiper-bundle.min.js"></script> 
   <script type="text/javascript" src="//jpostal-1006.appspot.com/jquery.jpostal.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.2/themes/base/jquery-ui.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.2/jquery-ui.min.js"></script>
   <script src="./js/main.js"></script>
 </body>
 </html>

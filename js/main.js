@@ -1,8 +1,19 @@
 
 $(function() {
   
+   /*ローディング画面を非表示にする*/
+  const loading = () => {
+    const loadingScreen = $(".loading");
+    //3秒後にローディング画面を非表示にする
+    setTimeout(() => {
+        loadingScreen.addClass("loaded");
+    }, 3000);
+  };
+
+  loading();
+  
   /*メニューを開閉 */
-  $(".pc-menu-btn, .header-sp-menu, .close-btn").on("click", () => {
+  $(".pc-menu-button, .header-sp-menu, .close-button").on("click", () => {
     $("nav").toggleClass("active");
   });
 
@@ -79,51 +90,7 @@ $(function() {
     returnBtn_show();
   });
 
-  /* contactの希望日を今日から3日後以降のみ選べるようにする */
-  const date = new Date();
-  const preferredDate = $(".preferred-date");
-
-  date.setDate(date.getDate() + 3);
-  const minDate = date.toISOString().split('T')[0];
-  preferredDate.attr("min", minDate);
- 
-  date.setDate(date.getDate() + 60);
-  const maxDate = date.toISOString().split('T')[0];
-  preferredDate.attr("max", maxDate);
-  
-  /*contactの生年月日のopitonを追加*/
-  const year = $(".year");
-  const month = $(".month");
-  const day = $(".day");
-
-  let thisYear = date.getFullYear();
-
-  for(let i = 1930; i <= thisYear; i++) {
-    year.append($("<option>").html(i).val(i));
-  }
-
-  for(let i = 1; i <= 12; i++) {
-    month.append($("<option>").html(i).val(i));
-  }
-
-  for(let i = 1; i <= 31; i++) {
-    day.append($("<option>").html(i).val(i));
-  }
-/*contactの郵便番号を入力し「住所自動入力」ボタンを押すと住所を自動入力させる*/
-$(".zip1").jpostal({
-  click: ".zip-btn",
-  postcode : [
-    ".zip1",
-    ".zip2"
-  ],
-  address: {
-    ".pref":"%3",
-    ".address1":"%4",
-    ".address2":"%5"
-  }
-});
-
-/*戻るボタンでページのトップに戻る*/
+  /*戻るボタンでページのトップに戻る*/
    $(".return-btn").on("click", () => {
     $("html, body").animate({
       scrollTop: 0
@@ -147,112 +114,232 @@ $(".zip1").jpostal({
       return false;
     }
   });
+  
+  /* 無料体験レッスン申し込みフォームの希望日の設定
+  ・今日から3日後以降1ヶ月先まで選択可にする
+  ・日曜日、祝日、年末年始は選択不可にする
+  */
+  const newYearHoliday = ["12-29", "12-30", "12-31", "01-01", "01-02", "01-03", "01-04", "01-05", "01-06"];
+  const targetTime = ["17-18", "18-19", "19-20", "20-21"]; 
+  $(".preferred-date").datepicker({
+    dateFormat: "yy年mm月dd日",
+    dayNamesMin: ["日", "月", "火", "水", "木", "金", "土"],
+    monthNames: [
+        "1月", "2月", "3月", "4月",
+        "5月", "6月", "7月", "8月",
+        "9月", "10月", "11月", "12月"
+    ],
+    firstDay: 0,
+    minDate: 3,     
+    maxDate: "+1m",
+    beforeShowDay: (date) => {
+      const m = ("0" + (date.getMonth() + 1)).slice(-2);
+      const d = ("0" + date.getDate()).slice(-2);
 
-  /*ローディング画面を非表示にする*/
-  $(window).on("load", () => {
-    const loadingScreen = $(".loading");
-    //3秒後にローディング画面を非表示にする
-    setTimeout(() => {
-        loadingScreen.addClass("loaded");
-    }, 3000);
-  });
+      const monthDay = m + "-" + d;
 
-  //お問い合わせフォームのバリデーション
-  const time = $('.lesson-time');
-  const course = $('input[name="course"]');
-  const name1 = $(".name1");
-  const name2 = $(".name2");
-  const birthDay = $(".year, .month, .day");
-  const job = $(".job");
-  const email = $(".email");
-  const tel = $(".tel1, .tel2, .tel3");
-  const tel1 = $(".tel1");
-  const tel2 = $(".tel2");
-  const tel3 = $(".tel3");
-  const zipBtn = $(".zip-btn");
-  const zip = $(".zip1, .zip2");
-  const zip1 = $(".zip1");
-  const zip2 = $(".zip2");
-  const pref = $(".pref");
-  const address1 = $(".address1");
-  const address2 = $(".address2");
-
-  $(".contact-form").on("submit",(e) => {
-    $(".error-message").remove();
-    $("input, select").removeClass('error');
-
-    const validateRequired = (element, errorMessage, e) => {
-      if(element.val() === "") {
-        showError(element, errorMessage, e);
+      const isJapaneseHoliday = JapaneseHolidays.isHoliday(date);
+      const isNewYearHoliday = newYearHoliday.includes(monthDay); 
+      const isSunday = date.getDay() === 0; 
+      if(isJapaneseHoliday || isNewYearHoliday || isSunday) {
+        return [false, "", "日曜日、祝日、年末年始は選択できません。"]
       }
-    }
 
-    const showError = (element, errorMessage, e, isCourse = false) => {
-        e.preventDefault();
-        if(!isCourse) {
-          element.addClass("error");
+      const selectedLessonTime = $(".lesson-time").val();
+      if(selectedLessonTime) {
+        const isSaturday = date.getDay() === 6;
+        if(targetTime.includes(selectedLessonTime) && isSaturday) {
+          return [false, "", "希望時間帯に17時以降を選択すると土曜日は選択できません。"]
+            
+        };
+      }
+      return [true, "", ""];
+    },
+    /* 「希望日」に「土曜日」を選択した場合は希望時間帯の17時以降を表示しないようにする*/
+    onSelect: () => {
+      const selectedDate = $(".preferred-date").datepicker("getDate");
+      if(!selectedDate) return;   
+      $(".preferred-date").trigger("change");
+      const selectedDay = selectedDate.getDay();
+  
+      $(".lesson-time option").each((index, option) => {
+        if(targetTime.includes($(option).val())) {
+          $(option).prop("disabled", selectedDay === 6);
         }
-        element.closest("dd").append('<p class="error-message">' + errorMessage + '</p>');
+    })
+  }
+});
+
+/* 希望時間帯を決定または変更するとカレンダーを再描画する*/
+$(".lesson-time").on("change", () => {
+  $(".preferred-date").datepicker("refresh");
+})
+  
+/*資料請求の申し込みフォームの郵便番号を入力し「住所自動入力」ボタンを押すと住所を自動入力させる*/
+$(".zip1").jpostal({
+  click: ".zip-button",
+  postcode : [
+    ".zip1",
+    ".zip2"
+  ],
+  address: {
+    ".pref":"%3",
+    ".address1":"%4",
+    ".address2":"%5"
+  }
+});
+
+
+
+  //フォームやセレクタに入力されているかのバリデーション
+  const validateInput = (element, errorMessage) => {
+    if(element.val() === null || !element.val().trim()) {
+      showError(element, errorMessage);
+      return false;
+    }
+    return true;
+  }
+
+  //名前（フリガナ）のバリデーション
+  const validatedFurigana = (element) => {
+    if(!element.val().trim()) {
+      showError(element, "お名前（フリガナ）を入力してください。");
+      return false;
+    }else if(!element.val().match(/^[ァ-ヶー 　]+$/)) {
+      showError(element, "カタカナで名前を入力してください。");
+      return false;
+    }
+    return true;
+  }
+
+  //希望コースのバリデーション
+  const validatedCourse = (element, checkedElements) => {
+  
+    const checkedElementsArray = checkedElements.toArray().map((e) => e.value);
+   
+   if(checkedElementsArray.length === 0) {
+      showError(element, "コースを選択してください。", true);
+      return false;
+   }else if(checkedElementsArray.length === 1) {
+    if(checkedElementsArray[0] === "online") {
+      showError(element, "オンラインで受講するコースも一緒に選択してください。",true);
+      return false;
+    } 
+   }else if(checkedElementsArray.length === 2) {
+    if(checkedElementsArray[0] !== "online" && checkedElementsArray[1] !== "online") {
+      showError(element, "オンラインコースを希望する場合を除いて同時に2つ以上のコースは選択できません。", true);
+      return false;
+    }
+   }else if(checkedElementsArray.length > 2) {
+    showError(element, "同時に2つ以上のコースは選択できません", true);
+    return false;
+   }
+   return true;
+  }
+
+  //メールアドレスのバリデーション
+  const validatedEmail = (element) => {
+    if(!element.val().trim()) {
+      showError(element, "メールアドレスを入力してください。");
+      return false;
+    }else if(!element.val().match(/^[A-Za-z0-9][A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/)) {
+      showError(element, "正しいメールアドレスを入力してください。");
+      return false;
+    } 
+    return true;
+  }
+
+  //電話番号のバリデーション
+  const validatedTelNumber = (element1, element2, element3, element4) => {
+      if(!element1.val().trim() || !element2.val().trim() || !element3.val().trim()) {
+      showError(element4, "電話番号を入力してください。");
+      return false;
+    }else if(!element1.val().match(/^\d{2,5}$/) || !element2.val().match(/^\d{2,5}$/) || !element3.val().match(/^\d{3,4}$/)) {
+      showError(element4, "正しい電話番号を入力してください。");
+      return false;
+    }
+    return true;
+  }
+
+  //郵便番号のバリデーション
+  const validatedZipCode = (element1, element2, element3) => {
+    if(!element1.val().trim() || !element2.val().trim()) {
+      showError(element3, "郵便番号を入力してください。");
+      return false;
+    }else if(!element1.val().match(/^\d{3}$/) || !element2.val().match(/^\d{4}$/)) {
+      showError(element3, "正しい郵便番号を入力してください。");
+      return false;
+    }
+    return true;
+  }
+  
+  //希望日のバリデーション
+  const validatedPreferredDate = (element) => {
+
+    const selectedDate = element.datepicker("getDate");
+  
+    if(!element.val().trim()) {
+       showError(element, "希望日を選択してください。");
+      return false;
+    }
+    
+    if(!selectedDate) {
+      showError(element, "カレンダーから希望日を選択してください。");
+      return false;
     }
 
-    // validateRequired(preferredDate, "希望日を選択してください。", e);
-    validateRequired(time, "希望時間帯を選択してください。", e);
-    validateRequired(name1, "お名前(漢字)を入力してください。", e);
-    validateRequired(name2, "お名前(フリガナ)を入力してください。", e);
-    validateRequired(job, "学年・ご職業を選択してください。", e);
-    validateRequired(pref, "都道府県を選択してください。", e);
-    validateRequired(address1, "市町村区を入力してください。", e);
-    validateRequired(address2, "町域・番地を入力してください。", e);
-  
-  
-    
-    const selectedDate = new Date(preferredDate.val())
+    // 入力文字列とDatepickerが認識した日付の一致を確認
+    const formattedDate = $.datepicker.formatDate("yy年mm月dd日", selectedDate);
+
+    if(selectedDate !== formattedDate) {
+      showError(element, "カレンダーから希望日を選択してください。");
+      return false;
+    }
+
     const selectedDay = selectedDate.getDay();
     const holiday = JapaneseHolidays.isHoliday(selectedDate);
-    const monthDay = preferredDate.val().slice(5);
-    const newYearHoliday = ["12-29", "12-30", "12-31", "01-01", "01-02", "01-03", "01-04"];
-    
-    if(preferredDate.val() === "") {
-      showError(preferredDate, "希望日を選択してください。", e);
-    }else if(selectedDay === 0 || holiday !== undefined || newYearHoliday.includes(monthDay) ) {
-       showError(preferredDate, "日曜日、祝日、年末年始は選択できません。", e);
+    const m = ("0" + (selectedDate.getMonth() + 1)).slice(-2);
+    const d = ("0" + selectedDate.getDate()).slice(-2);
+    const monthDay = m + "-" + d;
+   
+    if(selectedDay === 0 || holiday !== undefined || newYearHoliday.includes(monthDay) ) {
+      showError(element, "日曜日、祝日、年末年始は選択できません。");
+      return false;
+    }
+    return true;
+  }
+
+  //希望時間帯のバリデーション
+  const validatedLessonTime = (elementDate, elementTime) => {
+    const selectedDate = elementDate.datepicker("getDate");
+
+     if(!elementTime.val()) {
+      showError(elementTime, "希望時間帯を入力してください。");
+      return false;
     }
 
-    const courseChecked = $('input[name="course"]:checked');
-    
-    if(courseChecked.length === 0) {
-      showError(course, "希望コースを選択してください。", e, true);
-    }else if(courseChecked.length > 2){
-      showError(course, "希望コースは3つ以上選択できません。", e, true);
-    }else if(courseChecked.length === 2 && courseChecked.last().val() !== 'online') {
-      showError(course, "「オンラインコースを希望」を選択してください。", e, true);
+    if(!selectedDate) {
+      return true;
     }
     
-    if(year.val() ==="" || month.val() === "" || day.val() === "") {
-      showError(birthDay, "生年月日を選択してください。", e);
-    }
-
-    if(email.val() === "") {
-      showError(email, "メールアドレスを入力してください。", e);
-    }else if(!email.val().match(/^[A-Za-z0-9][A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/)) {
-      showError(email, "正しいメールアドレスを入力してください。", e);
-    }
-
-    if(tel1.val() === "" || tel2.val() === "" || tel3.val() === "") {
-      showError(tel, "電話番号を入力してください。", e);
-    }else if(!tel1.val().match(/^\d{2,5}$/) || !tel2.val().match(/^\d{2,5}$/) || !tel3.val().match(/^\d{3,4}$/)) {
-      showError(tel, "正しい電話番号を入力してください。", e);
-    }
-
-    if(zip1.val() === "" || zip2.val() === "") {
-      showError(zip, "郵便番号を入力してください。", e);
-    }else if(!zip1.val().match(/^\d{3}$/) || !zip2.val().match(/^\d{4}$/)) {
-      showError(zip, "正しい郵便番号を入力してください。", e);
-    }
+    const selectedDay = selectedDate.getDay();
     
-  });
+    if(selectedDay === 6 && targetTime.includes(elementTime.val())) {
+      showError(elementTime, "土曜日の17:00-21:00は受付時間外です。");
+      return false;
+    }
+    return true;
+  }
   
-  /*入力・変更するとエラーを非表示にする*/ 
+  //エラーメッセージを表示する
+  const showError = (element, errorMessage, isCourse = false)=> {
+    if(!isCourse) {
+      element.addClass("error");
+    }
+    element.closest("dd").append('<p class="error-message">' + errorMessage + '</p>');
+  }
+
+   /*入力・変更するとエラーを非表示にする*/ 
   const removeError = (element, isCourse = false) => {
       if(isCourse) {
           element.on("change", () => {
@@ -265,33 +352,72 @@ $(".zip1").jpostal({
         });
       }
   }
-  
-  removeError(preferredDate);
-  removeError(time);
-  removeError(name1);
-  removeError(name2);
-  removeError(birthDay);
-  removeError(job);
-  removeError(email);
-  removeError(tel);
-  removeError(zip);
-  removeError(pref);
-  removeError(address1);
-  removeError(address2);
-  removeError(course, true);
 
+  removeError($(".preferred-date"));
+  removeError($(".lesson-time"));
+  removeError($(".free-trial-name1"));
+  removeError($(".free-trial-name2"));
+  removeError($(".job"));
+  removeError($(".free-trial-email"));
+  removeError($(".tel1, .tel2, .tel3"));
+  removeError($("input[name='free-trial-course']"), true);
 
-  
-  //住所自動入力ボタンを押した後に都道府県,市町村区,のエラーを非表示にする
-  zipBtn.on("click", () => {
-    setTimeout(() => {
-      [pref, address1, address2].forEach((element) => {
-        if(element.val() !== "") {
-          element.removeClass("error");
-          element.closest("dd").find(".error-message").remove();
-        }
-      });
-    }, 400);
+  removeError($(".brochure-name1"));
+  removeError($(".brochure-name2"));
+  removeError($(".zip1, .zip2"));
+  removeError($(".brochure-email"));
+  removeError($('input[name="brochure-course"]'), true);
+  removeError($(".pref"));
+  removeError($(".address1"));
+  removeError($(".address2"));  
+
+   //住所自動入力ボタンを押した後に都道府県,市町村区,のエラーを非表示にする
+    $(".zip-button").on("click", () => {
+      setTimeout(() => {
+        [$(".pref"), $(".address1"), $(".address2")].forEach((element) => {
+          if(element.val() !== "") {
+            element.removeClass("error");
+            element.closest("dd").find(".error-message").remove();
+          }
+        });
+      }, 400);
+    });
+    
+    //無料レッスン申し込みのボタンを押したときの処理
+    $(".free-trial-form").on("submit",(e) => {
+    let isValid = true;
+
+    $(e.currentTarget).find(".error-message").remove();
+    $(e.currentTarget).find("input, select").removeClass('error');    
+   
+    if(!validateInput($(".free-trial-name1"), "お名前を入力してください。")) isValid = false;
+    if(!validatedFurigana($(".free-trial-name2"))) isValid = false;
+    if(!validateInput($(".job"), "学年・ご職業を選択してください。")) isValid = false;
+    if(!validatedPreferredDate($(".preferred-date"))) isValid = false;
+    if(!validatedLessonTime($(".preferred-date"), $(".lesson-time"))) isValid = false;
+    if(!validatedCourse($("input[name='free-trial-course']"), $("input[name='free-trial-course']:checked"))) isValid = false;
+    if(!validatedEmail($(".free-trial-email"))) isValid = false;
+    if(!validatedTelNumber($(".tel1"), $(".tel2"), $(".tel3"), $(".tel1, .tel2, .tel3"))) isValid = false;
+
+    if(!isValid) e.preventDefault();
+  });
+
+   //資料請求のボタンを押したときの処理
+  $(".brochure-form").on("submit",(e) => {
+    let isValid = true;
+    $(e.currentTarget).find(".error-message").remove();
+    $(e.currentTarget).find("input, select").removeClass('error');
+
+    if(!validateInput($(".brochure-name1"), "お名前を入力してください。")) isValid = false;
+    if(!validatedFurigana($(".brochure-name2"))) isValid = false;
+    if(!validateInput($(".pref"), "都道府県を選択してください。")) isValid = false;
+    if(!validateInput($(".address1"), "市町村区を入力してください。")) isValid = false;
+    if(!validateInput($(".address2"), "町域・番地を入力してください。")) isValid = false; 
+    if(!validatedEmail($(".brochure-email"))) isValid = false;
+    if(!validatedCourse($("input[name='brochure-course']"), $("input[name='brochure-course']:checked"))) isValid = false;
+    if(!validatedZipCode($(".zip1"), $(".zip2"), $(".zip1, .zip2"))) isValid = false;
+
+    if(!isValid) e.preventDefault();
   });
 });
 
