@@ -230,10 +230,10 @@
 
         <div class="course-item">
           <div class="course-img">
-            <img src="./img/lesson3.jpg" width="640" height="427" alt="中高生コース">
+            <img src="./img/lesson3.jpg" width="640" height="427" alt="中学生・高校生コース">
           </div>
           <div class="course-texts">
-            <p class="course-title">中高生コース(対象:13歳-18歳)</p>
+            <p class="course-title">中学生コース・高校生コース(対象:13歳-18歳)</p>
             <ul class="course-feature">
               <li class="course-feature-title">レッスンの特徴</li>
               <li class="course-feature-desc">・学校の英語授業を補強する内容</li>
@@ -457,6 +457,14 @@
         <p class="free-trial-text">初めて受講される方は<span class="free-trial-text-emp">『無料体験レッスン』として最初の1ヶ月は無料</span>で受講できます。<br>教室、オンラインどちらでもOK!。お電話、または以下のフォームからお申し込みください。<br>電話番号<span class="free-trial-text-emp"><i class="fa-solid fa-phone"></i>03-0000-0000</span></p>
         <form action="" class="contact-form free-trial-form" method="post">
           <dl class="contact-free-lesson">
+            <dt><span class="required">必須</span>お名前</dt>
+            <dd><input type="text" name="name1" class="name1 free-trial-name1"></dd>
+            <dt><span class="required">必須</span>お名前(フリガナ)</dt>
+            <dd><input type="text" name="name2" class="name2 free-trial-name2"></dd>
+            <dt><span class="required">必須</span>メールアドレス</dt>
+            <dd><input type="text" name="email" class="email free-trial-email" id="email"></dd>
+            <dt><span class="required">必須</span>電話番号(半角)</dt>
+            <dd><input type="tel" name="tel" size="3" class="tel1" maxlength="5">-<input type="tel" name="tel" size="3" class="tel2"  maxlength="5">-<input type="tel" name="tel" size="3" class="tel3" maxlength="4"></dd>
             <dt><span class="required">必須</span>希望日</dt>
             <dd>
               <span class="caution">開校時間 月-金:10:00-21:00 土:10:00-17:00  休校:日・祝日・年末年始</span>
@@ -478,40 +486,32 @@
                 <option value="20-21">20:00-21:00</option>
               </select>
             </dd>
-            <dt><span class="required">必須</span>希望コース</dt>
-            <dd>
-              <span class="caution">オンラインコース受講をご希望の場合は「希望コース」と「オンラインコースを希望」の2つにチェックしてください。</span>
-              <input type="checkbox" name="free-trial-course" value="infant" id="infant"><span>幼児コース</span><br>
-              <input type="checkbox" name="free-trial-course" value="elementary" id="elementary"><span>小学生コース</span><br>
-              <input type="checkbox" name="free-trial-course" value="middle" id="middle"><span>中学生コース</span><br>
-              <input type="checkbox" name="free-trial-course" value="high" id="high"><span>高校生コース</span><br>
-              <input type="checkbox" name="free-trial-course" value="daily" id="daily"><span>日常英会話コース</span><br>
-              <input type="checkbox" name="free-trial-course" value="business" id="business"><span>ビジネス英会話コース</span><br>
-              <input type="checkbox" name="free-trial-course" value="online" id="online"><span>オンラインコースを希望</span>
-            </dd>
-            <dt><span class="required">必須</span>お名前</dt>
-            <dd><input type="text" name="name1" class="name1 free-trial-name1"></dd>
-            <dt><span class="required">必須</span>お名前(フリガナ)</dt>
-            <dd><input type="text" name="name2" class="name2 free-trial-name2"></dd>
             <dt><span class="required">必須</span>学年・ご職業</dt>
             <dd> 
               <select name="job" class="job">
                 <option value="">学年・ご職業を選択してください</option>
-                <option value="幼児">幼児</option>
-                <option value="小学6年生">小学生</option>
-                <option value="中学1年生">中学生</option>
-                <option value="高校学1年生">高校生</option>
-                <option value="短大生">短大生</option>
-                <option value="大学生">大学生</option>
-                <option value="専門学校生">専門学校生</option>
-                <option value="社会人">社会人</option>
-                <option value="その他">その他</option>
+                <option value="infant">幼児</option>
+                <option value="elementary">小学生</option>
+                <option value="middle">中学生</option>
+                <option value="high">高校生</option>
+                <option value="junior">短大生</option>
+                <option value="college">大学生</option>
+                <option value="technical">専門学校生</option>
+                <option value="professional">社会人</option>
+                <option value="others">その他</option>
               </select>
             </dd>
-            <dt><span class="required">必須</span>メールアドレス</dt>
-            <dd><input type="text" name="email" class="email free-trial-email" id="email"></dd>
-            <dt><span class="required">必須</span>電話番号(半角)</dt>
-            <dd><input type="tel" name="tel" size="3" class="tel1" maxlength="5">-<input type="tel" name="tel" size="3" class="tel2"  maxlength="5">-<input type="tel" name="tel" size="3" class="tel3" maxlength="4"></dd>
+              <dt><span class="required">必須</span>希望コース</dt>
+            <dd>
+              <span class="caution">オンラインコース受講をご希望の場合は「希望コース」と「オンラインコースを希望」の2つにチェックしてください。</span>
+              <input type="checkbox" name="free-trial-course" class="free-trial-course" value="infant" id="infant"><span>幼児コース</span><br>
+              <input type="checkbox" name="free-trial-course" class="free-trial-course" value="elementary" id="elementary"><span>小学生コース</span><br>
+              <input type="checkbox" name="free-trial-course" class="free-trial-course" value="middle" id="middle"><span>中学生コース</span><br>
+              <input type="checkbox" name="free-trial-course" class="free-trial-course" value="high" id="high"><span>高校生コース</span><br>
+              <input type="checkbox" name="free-trial-course" class="free-trial-course" value="daily" id="daily"><span>日常英会話コース</span><br>
+              <input type="checkbox" name="free-trial-course" class="free-trial-course" value="business" id="business"><span>ビジネス英会話コース</span><br>
+              <input type="checkbox" name="free-trial-course" class="free-trial-course" value="online" id="online"><span>オンラインコースを希望</span>
+            </dd>
             <dt>ご質問</dt>
             <dd><textarea name="" id="" rows="5"></textarea></dd>
           </dl>
@@ -529,13 +529,13 @@
                 <dt><span class="required">必須</span>希望コース</dt>
             <dd>
               <span class="caution">オンラインコース受講をご希望の場合は「ご希望のコース」と「オンラインコースを希望」の2つにチェックしてください。</span>
-              <input type="checkbox" name="brochure-course" value="infant" id="infant"><span>幼児コース</span><br>
-              <input type="checkbox" name="brochure-course" value="elementary" id="elementary"><span>小学生コース</span><br>
-              <input type="checkbox" name="brochure-course" value="middle" id="middle"><span>中学生コース</span><br>
-              <input type="checkbox" name="brochure-course" value="high" id="high"><span>高校生コース</span><br>
-              <input type="checkbox" name="brochure-course" value="daily" id="daily"><span>日常英会話コース</span><br>
-              <input type="checkbox" name="brochure-course" value="business" id="business"><span>ビジネス英会話コース</span><br>
-              <input type="checkbox" name="brochure-course" value="online" id="online"><span>オンラインコースを希望</span>
+              <input type="checkbox" name="brochure-course" class="brochure-course" value="infant" id="infant"><span>幼児コース</span><br>
+              <input type="checkbox" name="brochure-course" class="brochure-course" value="elementary" id="elementary"><span>小学生コース</span><br>
+              <input type="checkbox" name="brochure-course" class="brochure-course" value="middle" id="middle"><span>中学生コース</span><br>
+              <input type="checkbox" name="brochure-course" class="brochure-course" value="high" id="high"><span>高校生コース</span><br>
+              <input type="checkbox" name="brochure-course" class="brochure-course" value="daily" id="daily"><span>日常英会話コース</span><br>
+              <input type="checkbox" name="brochure-course" class="brochure-course" value="business" id="business"><span>ビジネス英会話コース</span><br>
+              <input type="checkbox" name="brochure-course" class="brochure-course" value="online" id="online"><span>オンラインコースを希望</span>
             </dd>
               <dt><span class="required">必須</span>お名前</dt>
               <dd><input type="text" name="name1" class="brochure-name1"></dd>
@@ -619,7 +619,7 @@
   <div class="loading">
     <p class="loading-letters"><span class="loading-letter">G</span><span class="loading-letter">E</span><span class="loading-letter">A</span></p>
     <p class="loading-text">楽しく英会話を学べるからもっと自信がつく</p>
-  </div><!-- /loading -->
+  </div><!--/loading -->
 
   <div class="return-btn"></div>
 

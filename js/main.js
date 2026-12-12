@@ -11,7 +11,7 @@ $(function() {
   };
 
   loading();
-  
+
   /*メニューを開閉 */
   $(".pc-menu-button, .header-sp-menu, .close-button").on("click", () => {
     $("nav").toggleClass("active");
@@ -162,11 +162,56 @@ $(function() {
       $(".preferred-date").trigger("change");
       const selectedDay = selectedDate.getDay();
   
-      $(".lesson-time option").each((index, option) => {
+      $(".lesson-time option").each((_, option) => {
         if(targetTime.includes($(option).val())) {
           $(option).prop("disabled", selectedDay === 6);
         }
-    })
+      });
+    }
+});
+
+/*コースをチェックしたらオンラインを除いて最後にチェックしたコースを取得*/
+let lastChecked = '';
+$(".free-trial-course").on(("change"), (e) => {
+  if($(e.currentTarget).prop("checked") && $(e.currentTarget).val() !== "online") {
+    lastChecked = $(e.currentTarget).val();
+  }
+});
+
+/* 学年・ご職業を選択すると選べるコースを絞る */
+$(".job").on("change", () => {
+
+  $(".free-trial-course").prop("disabled", false);
+  const checkedCourse = $(".free-trial-course:checked").toArray().map((e) => e.value);
+  const selectedJob = $(".job").val();
+
+  if(selectedJob === "") {
+    $(".free-trial-course:checked").prop("checked", false);
+    lastChecked = "";
+  }else if(selectedJob === "infant") {
+    $(".free-trial-course:checked").not("[value='infant'], [value='online']").prop("checked", false);
+    $(".free-trial-course").not("[value='infant'], [value='online']").prop("disabled", true);
+  }else if(selectedJob === 'elementary') {
+    $(".free-trial-course:checked").not("[value='elementary'], [value='online']").prop("checked", false);
+    $(".free-trial-course").not("[value='elementary'], [value='online']").prop("disabled", true);
+  }else if(selectedJob === 'middle') {
+    $(".free-trial-course:checked").not("[value='middle'], [value='online']").prop("checked", false);
+    $(".free-trial-course").not("[value='middle'], [value='online']").prop("disabled", true);
+  }else if(selectedJob === 'high') {
+    $(".free-trial-course:checked").not("[value='high'], [value='online']").prop("checked", false);
+    $(".free-trial-course").not("[value='high'], [value='online']").prop("disabled", true);
+  }else if(selectedJob === 'junior' || selectedJob === 'college' || selectedJob === 'technical' || selectedJob === "professional" || selectedJob === "others") {
+      $(".free-trial-course").not("[value='daily'], [value='business'], [value='online']").prop("disabled", true);
+    if(checkedCourse.includes("daily") && !checkedCourse.includes("business") ) {        
+      $(".free-trial-course:checked").not("[value='daily'], [value='online']").prop("checked", false); 
+    }else if(!checkedCourse.includes("daily") && checkedCourse.includes("business")) {    
+      $(".free-trial-course:checked").not("[value='business'], [value='online']").prop("checked", false); 
+    }else if(checkedCourse.includes("daily") &&  checkedCourse.includes("business")) { 
+    $(".free-trial-course:checked").not(`[value='${lastChecked}'], [value='online']`).prop("checked", false);
+      
+    }else {
+       $(".free-trial-course:checked").not("[value='online']").prop("checked", false);
+    }
   }
 });
 
@@ -192,7 +237,7 @@ $(".zip1").jpostal({
 
 
   //フォームやセレクタに入力されているかのバリデーション
-  const validateInput = (element, errorMessage) => {
+  const validatedInput = (element, errorMessage) => {
     if(element.val() === null || !element.val().trim()) {
       showError(element, errorMessage);
       return false;
@@ -213,27 +258,56 @@ $(".zip1").jpostal({
   }
 
   //希望コースのバリデーション
-  const validatedCourse = (element, checkedElements) => {
+  const validatedCourse = (element, checkedElements, elementJob) => {
   
     const checkedElementsArray = checkedElements.toArray().map((e) => e.value);
-   
-   if(checkedElementsArray.length === 0) {
+     
+    if(checkedElementsArray .length === 0) {
       showError(element, "コースを選択してください。", true);
       return false;
-   }else if(checkedElementsArray.length === 1) {
-    if(checkedElementsArray[0] === "online") {
-      showError(element, "オンラインで受講するコースも一緒に選択してください。",true);
-      return false;
-    } 
-   }else if(checkedElementsArray.length === 2) {
-    if(checkedElementsArray[0] !== "online" && checkedElementsArray[1] !== "online") {
-      showError(element, "オンラインコースを希望する場合を除いて同時に2つ以上のコースは選択できません。", true);
+     }else if(checkedElementsArray.length === 1) {
+      if(checkedElementsArray[0] === "online") {
+        showError(element, "オンラインで受講するコースも一緒に選択してください。",true);
+        return false;
+      } 
+    }else if(checkedElementsArray.length === 2) {
+      if(checkedElementsArray[0] !== "online" && checkedElementsArray[1] !== "online") {
+        showError(element, "オンラインコースを希望する場合を除いて同時に2つ以上のコースは選択できません。", true);
+        return false;
+      }
+    }else if(checkedElementsArray.length > 2) {
+      showError(element, "同時に2つ以上のコースは選択できません", true);
       return false;
     }
-   }else if(checkedElementsArray.length > 2) {
-    showError(element, "同時に2つ以上のコースは選択できません", true);
-    return false;
-   }
+    
+    if(elementJob.val() === "infant" && !checkedElementsArray.includes("infant")) {
+      showError(element, "「学年・ご職業」で「幼児」を選択した場合は「幼児コース」を選択してください。");
+      return false;
+    }else if(elementJob.val() === "elementary" && !checkedElementsArray.includes("elementary")) {
+      showError(element, "「学年・ご職業」で「小学生」を選択した場合は「小学生コース」を選択してください。");
+      return false;
+    }else if(elementJob.val() === "middle" && !checkedElementsArray.includes("middle")) {
+      showError(element, "「学年・ご職業」で「中学生」を選択した場合は「中学生コース」を選択してください。");
+      return false;
+     }else if(elementJob.val() === "high" && !checkedElementsArray.includes("high")) {
+      showError(element, "「学年・ご職業」で「高校生」を選択した場合は「高校生コース」を選択してください。");
+      return false;
+     }else if(elementJob.val() === "junior" && (!checkedElementsArray.includes("daily") && !checkedElementsArray.includes("business"))) {
+      showError(element, "「学年・ご職業」で「短大生」を選択した場合は「日常英会話コース」か「ビジネス英会話コース」を選択してください。");
+      return false
+     }else if(elementJob.val() === "college" && (!checkedElementsArray.includes("daily") && !checkedElementsArray.includes("business"))) {
+      showError(element, "「学年・ご職業」で「大学生」を選択した場合は「日常英会話コース」か「ビジネス英会話コース」を選択してください。");
+      return false;
+     }else if(elementJob.val() === "technical" && (!checkedElementsArray.includes("daily") && !checkedElementsArray.includes("business"))) {
+      showError(element, "「学年・ご職業」で「専門学校生」を選択した場合は「日常英会話コース」か「ビジネス英会話コース」を選択してください。");
+      return false;
+     }else if(elementJob.val() === "professional" && (!checkedElementsArray.includes("daily") && !checkedElementsArray.includes("business"))) {
+      showError(element, "「学年・ご職業」で「社会人」を選択した場合は「日常英会話コース」か「ビジネス英会話コース」を選択してください。");
+      return false;
+     }else if(elementJob.val() === "others" && (!checkedElementsArray.includes("daily") && !checkedElementsArray.includes("business"))) {
+      showError(element, "「学年・ご職業」で「その他」を選択した場合は「日常英会話コース」か「ビジネス英会話コース」を選択してください。");
+      return false;
+     }
    return true;
   }
 
@@ -360,13 +434,13 @@ $(".zip1").jpostal({
   removeError($(".job"));
   removeError($(".free-trial-email"));
   removeError($(".tel1, .tel2, .tel3"));
-  removeError($("input[name='free-trial-course']"), true);
+  removeError($(".free-trial-course"), true);
 
   removeError($(".brochure-name1"));
   removeError($(".brochure-name2"));
   removeError($(".zip1, .zip2"));
   removeError($(".brochure-email"));
-  removeError($('input[name="brochure-course"]'), true);
+  removeError($('.brochure-course'), true);
   removeError($(".pref"));
   removeError($(".address1"));
   removeError($(".address2"));  
@@ -385,17 +459,18 @@ $(".zip1").jpostal({
     
     //無料レッスン申し込みのボタンを押したときの処理
     $(".free-trial-form").on("submit",(e) => {
+      e.preventDefault();
     let isValid = true;
 
     $(e.currentTarget).find(".error-message").remove();
     $(e.currentTarget).find("input, select").removeClass('error');    
    
-    if(!validateInput($(".free-trial-name1"), "お名前を入力してください。")) isValid = false;
+    if(!validatedInput($(".free-trial-name1"), "お名前を入力してください。")) isValid = false;
     if(!validatedFurigana($(".free-trial-name2"))) isValid = false;
-    if(!validateInput($(".job"), "学年・ご職業を選択してください。")) isValid = false;
+    if(!validatedInput($(".job"),"学年・職業を選択してください。")) isValid = false;
     if(!validatedPreferredDate($(".preferred-date"))) isValid = false;
     if(!validatedLessonTime($(".preferred-date"), $(".lesson-time"))) isValid = false;
-    if(!validatedCourse($("input[name='free-trial-course']"), $("input[name='free-trial-course']:checked"))) isValid = false;
+    if(!validatedCourse($("input[name='free-trial-course']"), $("input[name='free-trial-course']:checked"), $(".job"))) isValid = false;
     if(!validatedEmail($(".free-trial-email"))) isValid = false;
     if(!validatedTelNumber($(".tel1"), $(".tel2"), $(".tel3"), $(".tel1, .tel2, .tel3"))) isValid = false;
 
@@ -408,11 +483,11 @@ $(".zip1").jpostal({
     $(e.currentTarget).find(".error-message").remove();
     $(e.currentTarget).find("input, select").removeClass('error');
 
-    if(!validateInput($(".brochure-name1"), "お名前を入力してください。")) isValid = false;
+    if(!validatedInput($(".brochure-name1"), "お名前を入力してください。")) isValid = false;
     if(!validatedFurigana($(".brochure-name2"))) isValid = false;
-    if(!validateInput($(".pref"), "都道府県を選択してください。")) isValid = false;
-    if(!validateInput($(".address1"), "市町村区を入力してください。")) isValid = false;
-    if(!validateInput($(".address2"), "町域・番地を入力してください。")) isValid = false; 
+    if(!validatedInput($(".pref"), "都道府県を選択してください。")) isValid = false;
+    if(!validatedInput($(".address1"), "市町村区を入力してください。")) isValid = false;
+    if(!validatedInput($(".address2"), "町域・番地を入力してください。")) isValid = false; 
     if(!validatedEmail($(".brochure-email"))) isValid = false;
     if(!validatedCourse($("input[name='brochure-course']"), $("input[name='brochure-course']:checked"))) isValid = false;
     if(!validatedZipCode($(".zip1"), $(".zip2"), $(".zip1, .zip2"))) isValid = false;
