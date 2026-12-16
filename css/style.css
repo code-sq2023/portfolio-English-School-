@@ -421,7 +421,6 @@ mainvisual
 *************************************************/
 
 .mainvisual {
-  max-width: 100%;
   height: 100vh;
   overflow: hidden;
   position: relative;
@@ -431,7 +430,7 @@ mainvisual
   
 
 .mainvisual picture source, .mainvisual picture img {
-   width: 100%;
+  width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 0%;
@@ -479,6 +478,53 @@ mainvisual
   color: #FFF;
   text-align: center;
   font-size: clamp(0.875rem, 1vw, 1.25rem);
+}
+
+/*************************************************
+worry
+*************************************************/
+.worry {
+  padding-top: 120px;
+}
+
+.worry-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.worry-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom:  60px;
+  text-decoration: underline !important;
+  text-decoration-color: var(--main-color) !important;
+  text-decoration-style: wavy !important;
+}
+
+.worry-list {
+  width: 45%; 
+}
+
+.worry-item {
+  font-size: 1.25rem;
+  margin-bottom: 20px;
+  line-height: 1.8;
+  font-weight: 600;
+  text-decoration: underline !important;
+  text-decoration-color: var(--main-color) !important;
+  text-decoration-style: double !important;
+}
+
+.worry-image {
+  width: 45%;
+}
+
+.worry-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  
 }
 /*************************************************
 feature
@@ -1284,6 +1330,34 @@ SP
  .mainvisual-item span {
   font-size: clamp(0.5625rem, 1vw, 1rem);
  }
+
+ /*************************************************
+  worry
+ *************************************************/
+ .worry {
+  padding-top: 90px ;
+ }
+
+ .worry-title {
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
+ }
+
+ .worry-content {
+  flex-direction: column-reverse;
+  align-items: start;
+ }
+
+ .worry-list {
+  width: 100%;
+ }
+
+ .worry-item {
+  font-size: clamp(1rem, 3vw, 1.25rem);
+ }
+ .worry-image {
+  width: 100%;
+  margin-bottom: 30px;
+ }
   /*************************************************
   feature
   *************************************************/
@@ -1292,7 +1366,7 @@ SP
   }
   .feature-text {
     text-align: left;
-    font-size: 1.125rem;
+    font-size: clamp(1rem, 3vw, 1.125rem);
   }
   .feature-inner {
     flex-direction: column;
