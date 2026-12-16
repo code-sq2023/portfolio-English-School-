@@ -7,7 +7,7 @@ $(function() {
     //3秒後にローディング画面を非表示にする
     setTimeout(() => {
         loadingScreen.addClass("loaded");
-    }, 3000);
+    }, 2400);
   };
 
   loading();
